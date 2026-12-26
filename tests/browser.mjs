@@ -71,7 +71,7 @@ try {
   await saved("Зарезервировать");
   await visible("1 в наличии");
   await click("Скачать HTML");
-  const [file]=await Promise.all([page.waitForEvent("download"),click("Скачать HTML")]);
+  const [file]=await Promise.all([page.waitForEvent("download"),page.getByRole("dialog").getByRole("button",{name:"Скачать HTML",exact:true}).click()]);
   const html=readFileSync(await file.path(),"utf8");
   assert.doesNotMatch(html,/2600|PowerTool|supplier|contribution/);
   assert.match(html,/data-price="5035"/);
